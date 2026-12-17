@@ -4,7 +4,7 @@ namespace level1
 {
     public partial class Form1 : Form
     {
-        int price = 0;
+        int price = 0;// 重新計算時，把共用的總價歸零
 
         public Form1()
         {
@@ -26,7 +26,7 @@ namespace level1
         }
         private void btnCalc_Click(object sender, EventArgs e)
         {
-            price = 0;
+            price = 0;//避免與上面的重複
             
 
             if (rdoM.Checked) // 判斷是否選中杯
@@ -58,6 +58,10 @@ namespace level1
                 price = price + 15; // 原本的價錢再加 15 元
             }
 
+            if (chkg.Checked) // 判斷是否勾選豆花
+            {
+                price = price + 15; // 原本的價錢再加 15 元
+            }
             lb1Total.Text = "總價：" + price + " 元"; // 把顯示總價移到最後，這樣才會包含加料的錢
         }
 
